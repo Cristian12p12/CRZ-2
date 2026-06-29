@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxia de Amor</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            overflow: hidden;
+            background: radial-gradient(circle, #000010, #000);
+            height: 100vh;
+        }
+
+        .corazon{
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: flotar linear infinite;
+            user-select: none;
+        }
+
+        @keyframes flotar{
+            from{
+                transform: translateY(100vh) rotate(0deg);
+                opacity:1;
+            }
+
+            to{
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        h1{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-family: Arial, sans-serif;
+            text-shadow: 0 0 20px pink;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>💖 Galaxia de Amor 💖</h1>
+
+    <script>
+        function crearCorazon(){
+            const corazon = document.createElement("div");
+            corazon.classList.add("corazon");
+            corazon.innerHTML = "💖";
+            
+            corazon.style.left = Math.random() * window.innerWidth + "px";
+            corazon.style.fontSize = (Math.random() * 30 + 10) + "px";
+            corazon.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+            document.body.appendChild(corazon);
+
+            setTimeout(()=>{
+                corazon.remove();
+        }, 10000);
+      }
+
+      setInterval(crearCorazon, 200);
+    </script>
+
+</body>
+</html>
